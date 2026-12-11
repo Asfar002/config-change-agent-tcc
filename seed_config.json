@@ -1,0 +1,14 @@
+{
+  "Northville": {
+    "Economy": {"base_fare": 5.0, "per_km": 1.2, "per_min": 0.3, "minimum_fare": 9.0},
+    "Comfort": {"base_fare": 7.0, "per_km": 1.6, "per_min": 0.4, "minimum_fare": 12.0}
+  },
+  "Southport": {
+    "Economy": {"base_fare": 4.5, "per_km": 1.1, "per_min": 0.25, "minimum_fare": 8.0},
+    "Comfort": {"base_fare": 6.5, "per_km": 1.5, "per_min": 0.35, "minimum_fare": 11.0}
+  },
+  "Eastbridge": {
+    "Economy": {"base_fare": 4.0, "per_km": 1.0, "per_min": 0.25, "minimum_fare": 7.5},
+    "Comfort": {"base_fare": 6.0, "per_km": 1.4, "per_min": 0.35, "minimum_fare": 10.0}
+  }
+}
