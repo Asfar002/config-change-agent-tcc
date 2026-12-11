@@ -20,7 +20,7 @@ request  ->  plan (dry run)  ->  guardrails  ->  human approval  ->  apply  ->  
                                                                                           \->  rollback
 ```
 
-1. **Understand the request.** Use structured flags, or describe the change in plain English. The English version uses a Claude tool call that can only return valid cities, services and fields.
+1. **Take the request.** You give the cities, services, fare field and percentage change.
 2. **Dry run.** Shows every field that would change: old value, new value and % change. Nothing is touched.
 3. **Guardrails.** Blocks unknown cities or fields, changes over ±30%, and values that would drop to zero or below.
 4. **Approval.** A person types `apply` to confirm. Nothing goes live without it.
@@ -40,7 +40,9 @@ python agent.py rollback <id>
 python agent.py reset
 ```
 
-Plain-English requests (optional, needs an Anthropic API key):
+### Optional extra in this demo: plain-English requests
+
+My original tool does not do this. I added it here to show how AI could take the request. It needs an Anthropic API key.
 
 ```bash
 export ANTHROPIC_API_KEY=...
@@ -61,9 +63,9 @@ Run the tests: `python test_agent.py`
 ## Design choices
 
 - **The legacy tool is not modified.** The agent works on top of it, because in real companies you rarely get to change the old system.
-- **The AI only translates the request.** Claude turns English into a structured change, limited to valid values. Validation, approval and writes are plain code, so the model can't push a bad change live.
+- **The core workflow uses no AI.** In the optional extra, Claude only turns English into a structured change. Guardrails, approval and writes are plain code.
 - **Every write is reversible and checked.** A snapshot comes before the first write, and every value is read back after it.
 
 ## How I built it
 
-I designed the workflow and built it with Claude as my coding partner. I can run, read and explain every part of it.
+I designed the workflow and built this demo with Claude as my coding partner. It is a simplified, fictional version of a problem I worked on in my job. It contains no company code or data, and it is not a copy of my original tool.
